@@ -14,7 +14,8 @@ module wrapper_accelerator #(
   parameter INPACKETWIDTH=512,
   parameter CFGSIZEWIDTH=64,
   parameter CFGSCHEMEWIDTH=2,
-  parameter OUTPACKETWIDTH=256
+  parameter OUTPACKETWIDTH=256,
+  parameter CFGNUMIRQ=4
   ) (
     input  logic                     HCLK,       // Clock
     input  logic                     HRESETn,    // Reset
@@ -34,10 +35,15 @@ module wrapper_accelerator #(
     output logic  [31:0]             HRDATAS,
 
     // Input Data Request Signal to DMAC
-    output logic                     in_data_req,
+    output logic                     in_data_drq,
+    input  logic                     in_data_dlast,
 
     // Output Data Request Signal to DMAC
-    output logic                     out_data_req
+    output logic                     out_data_drq,
+    input  logic                     out_data_dlast,
+
+    output logic [CFGNUMIRQ-1:0]     int_irq
+    
   );
   
 
@@ -430,17 +436,17 @@ module wrapper_accelerator #(
     .req_act_ch4 (1'b0),
 
     // DMA Request Output
-    .drq_ch0     (in_data_req),
-    .drq_ch1     (out_data_req),
+    .drq_ch0     (in_data_drq),
+    .drq_ch1     (out_data_drq),
     .drq_ch2     (),
     .drq_ch3     (),
     .drq_ch4     (),
 
     // Interrupt Request Output
-    .irq_ch0     (),
-    .irq_ch1     (),
-    .irq_ch2     (),
-    .irq_ch3     (),
+    .irq_ch0     (int_irq[0]),
+    .irq_ch1     (int_irq[1]),
+    .irq_ch2     (int_irq[2]),
+    .irq_ch3     (int_irq[3]),
     .irq_ch4     (),
     .irq_merged  ()
   );

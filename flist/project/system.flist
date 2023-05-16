@@ -62,4 +62,4 @@ $(PROJECT_DIR)/system/src/nanosoc_exp.v
 -f $(PROJECT_DIR)/flist/nanosoc/nanosoc_tb.flist
 
 // =============    Bootrom Filelist      ================
-$(PROJECT_DIR)/system/src/bootrom/verilog/bootrom.v
+//src/bootrom/verilog/bootrom.v

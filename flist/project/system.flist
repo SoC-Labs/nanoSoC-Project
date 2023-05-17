@@ -12,6 +12,8 @@
 // Abstract : Verilog Command File for Top-level Accelerator System
 //-----------------------------------------------------------------------------
 
+// DESIGN_TOP nanosoc_chip
+
 // ============= Verilog library extensions ===========
 +libext+.v+.vlib
 

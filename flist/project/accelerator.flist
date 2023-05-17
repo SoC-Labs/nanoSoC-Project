@@ -6,6 +6,8 @@
 //            your accelerator.
 //-----------------------------------------------------------------------------
 
+// DESIGN_TOP accelerator
+
 // ============= Verilog library extensions ===========
 +libext+.v+.vlib
 

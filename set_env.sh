@@ -30,8 +30,6 @@ else
     if [ $PROJECT_DIR = $DESIGN_ROOT ]; then
         echo "Design Workspace: $DESIGN_ROOT" 
         export DESIGN_ROOT
-        # Set Default Simulator
-        export SIMULATOR="ivlog"
     fi
 
     # Source dependency environment variable script
@@ -45,7 +43,7 @@ else
 
     # "FLOW_DIR"
     while read line; do 
-        eval PATH="$PATH:\$${line}/flow"
+        eval PATH="$PATH:\$${line}/tools"
     done <<< "$(awk 'BEGIN{for(v in ENVIRON) print v}' | grep FLOW_DIR)"
 
     # "PROJECT_DIR"

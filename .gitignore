@@ -2,4 +2,7 @@
 *.vvp
 simulate/sim/*
 .socinit
+wrapper/html
 system/bootrom
+system/html
+flist/tmp

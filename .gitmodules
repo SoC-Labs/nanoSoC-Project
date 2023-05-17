@@ -4,8 +4,8 @@ url = https://git.soton.ac.uk/soclabs/accelerator_wrapper_tech.git
 [submodule "nanosoc_tech"]
 	path = nanosoc_tech
 url = https://git.soton.ac.uk/soclabs/nanosoc_tech.git
-[submodule "socsim_flow"]
-	path = socsim_flow
+[submodule "soctools_flow"]
+	path = soctools_flow
 url = https://git.soton.ac.uk/soclabs/socsim_flow.git
 [submodule "chipkit_flow"]
 	path = chipkit_flow

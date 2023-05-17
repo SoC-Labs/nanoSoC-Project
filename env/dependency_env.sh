@@ -36,8 +36,8 @@ export GENERIC_LIB_TECH_DIR="$PROJECT_DIR/generic_lib_tech"
 # Flows
 #-----------------------------------------------------------------------------
 
-# CHIPKIT - Register Generation
-export CHIPKIT_FLOW_DIR="$PROJECT_DIR/chipkit_flow"
-
 # SoCTools - Toolkit of scripts related to SoCLabs projects
 export SOCTOOLS_FLOW_DIR="$PROJECT_DIR/soctools_flow"
+
+# CHIPKIT - Register Generation
+export CHIPKIT_FLOW_DIR="$SOCTOOLS_FLOW_DIR/tools/chipkit_flow"

@@ -144,7 +144,7 @@ cmsdk_ahb_slave_mux  #(
   .HTRANS       (HTRANSS),
   .HREADY       (HREADYS),
   .HREADYOUT    (HREADYOUT1),
-  .HRESP        (HRESPS)
+  .HRESP        (HRESP1)
   );
 
  assign HRDATA1 = {32{1'b0}}; // Default target don't have data

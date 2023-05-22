@@ -32,6 +32,10 @@ else
         export DESIGN_ROOT
     fi
 
+    # Add in location for socsim scripts
+    export SOCSIM_PATH=$PROJECT_DIR/simulate/socsim
+    
+
     # Source dependency environment variable script
     source $PROJECT_DIR/env/dependency_env.sh
 

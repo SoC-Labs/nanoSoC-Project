@@ -15,29 +15,29 @@
 #-----------------------------------------------------------------------------
 
 # Accelerator Engine -- Add Your Accelerator Environment Variable HERE!
-# export YOUR_ACCELERATOR_DIR="$PROJECT_DIR/your_accelerator"
+# export YOUR_ACCELERATOR_DIR="$SOCLABS_PROJECT_DIR/your_accelerator"
 
 # Accelerator Wrapper
-export WRAPPER_TECH_DIR="$PROJECT_DIR/accelerator_wrapper_tech"
+export SOCLABS_WRAPPER_TECH_DIR="$SOCLABS_PROJECT_DIR/accelerator_wrapper_tech"
 
 # NanoSoC
-export NANOSOC_TECH_DIR="$PROJECT_DIR/nanosoc_tech"
+export SOCLABS_NANOSOC_TECH_DIR="$SOCLABS_PROJECT_DIR/nanosoc_tech"
 
 # Primtives
-export PRIMITIVES_TECH_DIR="$PROJECT_DIR/rtl_primitives_tech"
+export SOCLABS_PRIMITIVES_TECH_DIR="$SOCLABS_PROJECT_DIR/rtl_primitives_tech"
 
 # FPGA Libraries
-export FPGA_LIB_TECH_DIR="$PROJECT_DIR/fpga_lib_tech"
+export SOCLABS_FPGA_LIB_TECH_DIR="$SOCLABS_PROJECT_DIR/fpga_lib_tech"
 
 # Generic Libraries
-export GENERIC_LIB_TECH_DIR="$PROJECT_DIR/generic_lib_tech"
+export SOCLABS_GENERIC_LIB_TECH_DIR="$SOCLABS_PROJECT_DIR/generic_lib_tech"
 
 #-----------------------------------------------------------------------------
 # Flows
 #-----------------------------------------------------------------------------
 
 # SoCTools - Toolkit of scripts related to SoCLabs projects
-export SOCTOOLS_FLOW_DIR="$PROJECT_DIR/soctools_flow"
+export SOCLABS_SOCTOOLS_FLOW_DIR="$SOCLABS_PROJECT_DIR/soctools_flow"
 
 # CHIPKIT - Register Generation
-export CHIPKIT_FLOW_DIR="$SOCTOOLS_FLOW_DIR/tools/chipkit_flow"
+export SOCLABS_CHIPKIT_FLOW_DIR="$SOCLABS_SOCTOOLS_FLOW_DIR/tools/chipkit_flow"

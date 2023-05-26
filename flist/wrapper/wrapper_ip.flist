@@ -16,17 +16,17 @@
 +libext+.v+.vlib
 
 // =============    Accelerator Module search path    =============
--y $(WRAPPER_TECH_DIR)/hdl/src/
-+incdir+$(WRAPPER_TECH_DIR)/hdl/src/
+-y $(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/
++incdir+$(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/
 
-$(WRAPPER_TECH_DIR)/hdl/src/wrapper_ahb_packet_constructor.sv
-$(WRAPPER_TECH_DIR)/hdl/src/wrapper_ahb_packet_deconstructor.sv
+$(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_ahb_packet_constructor.sv
+$(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_ahb_packet_deconstructor.sv
 
-$(WRAPPER_TECH_DIR)/hdl/src/wrapper_addr_calc.sv
-$(WRAPPER_TECH_DIR)/hdl/src/wrapper_data_req.sv
-$(WRAPPER_TECH_DIR)/hdl/src/wrapper_ahb_reg_interface.sv
-$(WRAPPER_TECH_DIR)/hdl/src/wrapper_packet_construct.sv
-$(WRAPPER_TECH_DIR)/hdl/src/wrapper_packet_deconstruct.sv
-$(WRAPPER_TECH_DIR)/hdl/src/wrapper_req_ctrl_reg.sv
-$(WRAPPER_TECH_DIR)/hdl/src/wrapper_dmac_req.sv
-$(WRAPPER_TECH_DIR)/hdl/src/wrapper_valid_filter.sv
+$(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_addr_calc.sv
+$(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_data_req.sv
+$(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_ahb_reg_interface.sv
+$(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_packet_construct.sv
+$(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_packet_deconstruct.sv
+$(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_req_ctrl_reg.sv
+$(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_dmac_req.sv
+$(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_valid_filter.sv

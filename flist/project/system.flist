@@ -19,49 +19,49 @@
 
 // =============    Accelerator Module search path    =============
 // ! Point this to your accelerator filelist
-// -f $(PROJECT_DIR)/flist/project/accelerator.flist
+// -f $(SOCLABS_PROJECT_DIR)/flist/project/accelerator.flist
 
 // =============    Wrapper Filelist      =========================
--f $(PROJECT_DIR)/flist/project/wrapper.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/project/wrapper.flist
 
 // =============    System Component Filelist      ================
 
 // - Primitives IP
--f $(PROJECT_DIR)/flist/primitives/primitives.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/primitives/primitives.flist
 
 // - CMSDK IP
--f $(PROJECT_DIR)/flist/ahb/ahb_ip.flist
--f $(PROJECT_DIR)/flist/apb/apb_ip.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/ahb/ahb_ip.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/apb/apb_ip.flist
 
 // - NanoSoC Chip IP
--f $(PROJECT_DIR)/flist/nanosoc/nanosoc_chip_ip.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_chip_ip.flist
 
 // - NanoSoC Bus Matrix
--f $(PROJECT_DIR)/flist/nanosoc/nanosoc_matrix_ip.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_matrix_ip.flist
 
 // - NanoSoc Test Interface IP
--f $(PROJECT_DIR)/flist/nanosoc/nanosoc_test_io_ip.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_test_io_ip.flist
 
 // - Generic Pad Library
--f $(PROJECT_DIR)/flist/generic_lib/generic_lib_ip.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/generic_lib/generic_lib_ip.flist
 
 // - CMSDK VIP
--f $(PROJECT_DIR)/flist/corstone-101/corstone-101_vip.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/corstone-101/corstone-101_vip.flist
 
 // - Corstone-101 System components
--f $(PROJECT_DIR)/flist/corstone-101/corstone-101_ip.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/corstone-101/corstone-101_ip.flist
 
 // - DMA controller
--f $(PROJECT_DIR)/flist/dma-230/pl230_ip.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/dma-230/pl230_ip.flist
 
 // - Cortex-M0 IP
--f $(PROJECT_DIR)/flist/cortex-m0/cortex-m0_ip.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/cortex-m0/cortex-m0_ip.flist
 
 // - NanoSoC Custom Expansion Region
-$(PROJECT_DIR)/system/src/nanosoc_exp.v
+$(SOCLABS_PROJECT_DIR)/system/src/nanosoc_exp.v
 
 // - Top level
--f $(PROJECT_DIR)/flist/nanosoc/nanosoc_tb.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_tb.flist
 
 // =============    Bootrom Filelist      ================
-$(PROJECT_DIR)/system/src/bootrom/verilog/bootrom.v
+$(SOCLABS_PROJECT_DIR)/system/src/bootrom/verilog/bootrom.v

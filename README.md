@@ -34,7 +34,7 @@ This checks out all the repositories to the `main` branch. You are then able to 
 
 After setting up your workarea, you now need to add your accelerator design repository as a subrepo.
 
-From `$DESIGN_ROOT`, you are able to run:
+From `$SOCLABS_DESIGN_ROOT`, you are able to run:
 
 `git submodule status` 
 

@@ -11,33 +11,33 @@
 #!/bin/bash
 
 # Get Root Location of Design Structure
-if [ -z $DESIGN_ROOT ]; then
-    # If $DESIGN_ROOT hasn't been set yet
-    DESIGN_ROOT=`git rev-parse --show-superproject-working-tree`
+if [ -z $SOCLABS_DESIGN_ROOT ]; then
+    # If $SOCLABS_DESIGN_ROOT hasn't been set yet
+    SOCLABS_DESIGN_ROOT=`git rev-parse --show-superproject-working-tree`
 
-    if [ -z $DESIGN_ROOT ]; then
+    if [ -z $SOCLABS_DESIGN_ROOT ]; then
         # If not in a submodule - at root
-        DESIGN_ROOT=`git rev-parse --show-toplevel`
+        SOCLABS_DESIGN_ROOT=`git rev-parse --show-toplevel`
     fi
 
     # Source Top-Level Sourceme
-    source $DESIGN_ROOT/set_env.sh
+    source $SOCLABS_DESIGN_ROOT/set_env.sh
 else
     # Set Environment Variable for this Repository
-    export PROJECT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    export SOCLABS_PROJECT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
     # If this Repo is root of workspace
-    if [ $PROJECT_DIR = $DESIGN_ROOT ]; then
-        echo "Design Workspace: $DESIGN_ROOT" 
-        export DESIGN_ROOT
+    if [ $SOCLABS_PROJECT_DIR = $SOCLABS_DESIGN_ROOT ]; then
+        echo "Design Workspace: $SOCLABS_DESIGN_ROOT" 
+        export SOCLABS_DESIGN_ROOT
     fi
 
     # Add in location for socsim scripts
-    export SOCSIM_PATH=$PROJECT_DIR/simulate/socsim
+    export SOCLABS_SOCSIM_PATH=$SOCLABS_PROJECT_DIR/simulate/socsim
     
 
     # Source dependency environment variable script
-    source $PROJECT_DIR/env/dependency_env.sh
+    source $SOCLABS_PROJECT_DIR/env/dependency_env.sh
 
     # Add Scripts to Path
     # "TECH_DIR"
@@ -50,23 +50,23 @@ else
         eval PATH="$PATH:\$${line}/tools"
     done <<< "$(awk 'BEGIN{for(v in ENVIRON) print v}' | grep FLOW_DIR)"
 
-    # "PROJECT_DIR"
+    # "SOCLABS_PROJECT_DIR"
     while read line; do 
         eval PATH="$PATH:\$${line}/flow"
-    done <<< "$(awk 'BEGIN{for(v in ENVIRON) print v}' | grep PROJECT_DIR)"
+    done <<< "$(awk 'BEGIN{for(v in ENVIRON) print v}' | grep SOCLABS_PROJECT_DIR)"
 
     export PATH
 fi
 
 # Check cloned repository has been initialised
-if [ ! -f $PROJECT_DIR/.socinit ]; then
+if [ ! -f $SOCLABS_PROJECT_DIR/.socinit ]; then
     echo "Running First Time Repository Initialisation"
     # Source environment variables for all submodules
-    cd $DESIGN_ROOT
+    cd $SOCLABS_DESIGN_ROOT
     git submodule update --remote --recursive
     git submodule foreach --recursive git checkout main
     # Read proj-branch file to find out which branch each subrepo needs to be on
-    git config --file .gitmodules --get-regexp path | awk '{ print $2 }' | while read line; do cd $PROJECT_DIR/$line && git checkout `grep $line $PROJECT_DIR/proj-branch | awk '{ print $2 }'` && git pull; done
-    git restore $DESIGN_ROOT/.gitmodules
-    touch $PROJECT_DIR/.socinit
+    git config --file .gitmodules --get-regexp path | awk '{ print $2 }' | while read line; do cd $SOCLABS_PROJECT_DIR/$line && git checkout `grep $line $SOCLABS_PROJECT_DIR/proj-branch | awk '{ print $2 }'` && git pull; done
+    git restore $SOCLABS_DESIGN_ROOT/.gitmodules
+    touch $SOCLABS_PROJECT_DIR/.socinit
 fi

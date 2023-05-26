@@ -16,7 +16,7 @@
 +libext+.v+.vlib
 
 // =============    RTL Primitives search path    =============
--y $(PRIMITIVES_TECH_DIR)/src/sv/
-+incdir+$(PRIMITIVES_TECH_DIR)/src/sv/
+-y $(SOCLABS_PRIMITIVES_TECH_DIR)/src/sv/
++incdir+$(SOCLABS_PRIMITIVES_TECH_DIR)/src/sv/
 
-$(PRIMITIVES_TECH_DIR)/src/sv/fifo_vr.sv
+$(SOCLABS_PRIMITIVES_TECH_DIR)/src/sv/fifo_vr.sv

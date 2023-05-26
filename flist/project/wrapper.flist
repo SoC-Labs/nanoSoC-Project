@@ -18,11 +18,11 @@
 +libext+.v+.vlib
 
 // =============    Wrapper IP Filelist    ========================
--f $(PROJECT_DIR)/flist/wrapper/wrapper_ip.flist
+-f $(SOCLABS_PROJECT_DIR)/flist/wrapper/wrapper_ip.flist
 
 // =============    Accelerator Module search path    =============
--y $(PROJECT_DIR)/wrapper/src/
-+incdir+$(PROJECT_DIR)/wrapper/src/
+-y $(SOCLABS_PROJECT_DIR)/wrapper/src/
++incdir+$(SOCLABS_PROJECT_DIR)/wrapper/src/
 
 // Add the source files related to your custom wrapper
-// $(PROJECT_DIR)/wrapper/src/your_wrapper.v
+// $(SOCLABS_PROJECT_DIR)/wrapper/src/your_wrapper.v

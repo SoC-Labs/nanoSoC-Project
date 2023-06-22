@@ -34,10 +34,7 @@
 -f $(SOCLABS_PROJECT_DIR)/flist/apb/apb_ip.flist
 
 // - NanoSoC Chip IP
--f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_chip_ip.flist
-
-// - NanoSoC Bus Matrix
--f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_matrix_ip.flist
+-f $(SOCLABS_NANOSOC_TECH_DIR)/flist/nanosoc.flist
 
 // - NanoSoc Test Interface IP
 -f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_test_io_ip.flist
@@ -62,6 +59,9 @@ $(SOCLABS_PROJECT_DIR)/system/src/nanosoc_exp.v
 
 // - Top level
 -f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_tb.flist
+
+// - FPGA sram
+-f $(SOCLABS_PROJECT_DIR)/flist/mem/fpga_mem.flist
 
 // =============    Bootrom Filelist      ================
 $(SOCLABS_PROJECT_DIR)/system/src/bootrom/verilog/bootrom.v

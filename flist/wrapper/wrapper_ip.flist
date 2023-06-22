@@ -16,12 +16,8 @@
 +libext+.v+.vlib
 
 // =============    Accelerator Module search path    =============
--y $(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/
-+incdir+$(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/
-
 $(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_ahb_packet_constructor.sv
 $(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_ahb_packet_deconstructor.sv
-
 $(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_addr_calc.sv
 $(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_data_req.sv
 $(SOCLABS_WRAPPER_TECH_DIR)/hdl/src/wrapper_ahb_reg_interface.sv

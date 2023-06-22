@@ -1,6 +1,7 @@
 *.vcd
 *.vvp
 simulate/sim/*
+lint/*
 .socinit
 accelerator/html/*
 wrapper/html/*

@@ -42,14 +42,8 @@
 // - Generic Pad Library
 -f $(SOCLABS_PROJECT_DIR)/flist/generic_lib/generic_lib_ip.flist
 
-// - CMSDK VIP
--f $(SOCLABS_NANOSOC_TECH_DIR)/flist/corstone101_vip.flist
-
 // - NanoSoC Custom Expansion Region
 //$(SOCLABS_PROJECT_DIR)/system/src/nanosoc_exp.v
-
-// - Top level
--f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_tb.flist
 
 // - FPGA sram
 -f $(SOCLABS_PROJECT_DIR)/flist/mem/fpga_mem.flist

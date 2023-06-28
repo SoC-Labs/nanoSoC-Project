@@ -12,3 +12,6 @@
 +libext+.v+.vlib
 
 // =============    Accelerator Module search path    =============
++incdir+$(ACCELERATOR_DIR)/src/rtl
+$(SOCLABS_PROJECT_DIR)/system/src/accelerator_subsystem.v
+$(SOCLABS_PROJECT_DIR)/wrapper/src/soclabs_ahb_aes128_ctrl.v

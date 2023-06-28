@@ -22,3 +22,4 @@ generic_lib_tech: main
 rtl_primitives_tech: main
 soctools_flow: main
 soctools_flow/tools/chipkit_flow: main
+secworks-aes: master

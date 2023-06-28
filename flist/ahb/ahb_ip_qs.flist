@@ -1,5 +1,5 @@
 //-----------------------------------------------------------------------------
-// Accelerator System Filelist
+// Accelerator Wrapper CMSDK Filelist
 // A joint work commissioned on behalf of SoC Labs, under Arm Academic Access license.
 //
 // Contributors
@@ -9,22 +9,15 @@
 // Copyright � 2021-3, SoC Labs (www.soclabs.org)
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
-// Abstract : Verilog Command File for Top-level Accelerator System
+// Abstract : Verilog Command File for Accelerator CMSDK AHB IP
 //-----------------------------------------------------------------------------
-
-// DESIGN_TOP nanosoc_tb
 
 // ============= Verilog library extensions ===========
 +libext+.v+.vlib
 
-// =============    System Component Filelist      ================
+// =============    Accelerator Module search path    =============
+// CMSDK AHB Slave Mux IP
+//$(ARM_IP_LIBRARY_PATH)/latest/Cortex-M0-QS/Corstone-101-logical/cmsdk_ahb_slave_mux/verilog/cmsdk_ahb_slave_mux.v
 
-// - CMSDK VIP
--f $(SOCLABS_NANOSOC_TECH_DIR)/flist/corstone101_vip.flist
-
-// - Design
--f $(SOCLABS_PROJECT_DIR)/flist/project/system.flist
-
-// - Top level
--f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_tb.flist
-
+// CMSDK AHB Default Slave IP
+//$(ARM_IP_LIBRARY_PATH)/latest/Cortex-M0-QS/Corstone-101-logical/cmsdk_ahb_default_slave/verilog/cmsdk_ahb_default_slave.v

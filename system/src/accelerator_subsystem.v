@@ -25,17 +25,17 @@ module accelerator_subsystem #(
 
     // AHB connection to Initiator
     input  wire                      HSEL,
-    input  wire   [AHBADDRWIDTH-1:0] HADDR,
+    input  wire   [SYS_ADDR_W-1:0]   HADDR,
     input  wire   [1:0]              HTRANS,
     input  wire   [2:0]              HSIZE,
     input  wire   [3:0]              HPROT,
     input  wire                      HWRITE,
     input  wire                      HREADY,
-    input  wire   [31:0]             HWDATA,
+    input  wire   [SYS_DATA_W-1:0]   HWDATA,
 
     output wire                      HREADYOUT,
     output wire                      HRESP,
-    output wire   [31:0]             HRDATA,
+    output wire   [SYS_DATA_W-1:0]   HRDATA,
 
     // Data Request Signal to DMAC
     output wire   [1:0]              EXP_DRQ,
@@ -50,7 +50,7 @@ module accelerator_subsystem #(
     .ahb_hclk        (HCLK),
     .ahb_hresetn     (HRESETn),
     .ahb_hsel        (HSEL),
-    .ahb_haddr16     (HADDR[15:0]),
+    .ahb_haddr16     (HADDR[AHBADDRWIDTH-1:0]),
     .ahb_htrans      (HTRANS),
     .ahb_hwrite      (HWRITE),
     .ahb_hsize       (HSIZE),

@@ -1,3 +1,4 @@
+# Simulation Related File Removal
 *.vcd
 *.vvp
 simulate/sim/*
@@ -8,3 +9,11 @@ wrapper/html/*
 system/src/bootrom
 system/html/*
 flist/tmp
+
+# Compile Test Code Removal
+/system/testcodes/*/*.elf
+/system/testcodes/*/*.ELF
+/system/testcodes/*/*.hex
+/system/testcodes/*/*.lst
+/system/testcodes/*/*.o
+/system/testcodes/*/*.bin

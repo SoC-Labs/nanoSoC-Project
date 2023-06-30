@@ -43,7 +43,7 @@ else
 endif
 
 # Program file
-TESTNAME     = aes128_tests
+TESTNAME     = aes128_tests_memcpy
 
 # Endian Option
 COMPILE_BIGEND = 0
@@ -177,7 +177,7 @@ $(STARTUP_FILE).o : $(STARTUP_DIR)/$(STARTUP_FILE).s $(DEPS_LIST)
 	armasm $(ARM_ASM_OPTIONS) $(CPU_TYPE) $< -o  $@
 
 $(TESTNAME).ELF : $(TESTNAME).o dma_pl230_driver.o $(SYSTEM_FILE).o $(STARTUP_FILE).o retarget.o uart_stdout.o
-	armlink $(ARM_LINK_OPTIONS) -o $@ $(TESTNAME).o dma_pl230_driver.o $(SYSTEM_FILE).o $(STARTUP_FILE).o retarget.o uart_stdout.o
+	armlink $(ARM_LINK_OPTIONS) -o $@ $(TESTNAME).o $(SYSTEM_FILE).o $(STARTUP_FILE).o retarget.o uart_stdout.o
 
 $(TESTNAME).hex : $(TESTNAME).ELF
 	fromelf --vhx --8x1 $< --output $@

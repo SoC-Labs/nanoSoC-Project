@@ -1,1 +1,2 @@
-aes128_tests
+aes128_tests_memcpy
+aes128_tests_dma230

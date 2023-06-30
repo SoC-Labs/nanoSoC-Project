@@ -20,9 +20,8 @@
 // =============    System Filelist      =========================
 -f $(SOCLABS_PROJECT_DIR)/flist/project/system.flist
 
-// Testbench
--f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_tb.flist
--f $(SOCLABS_NANOSOC_TECH_DIR)/flist/corstone101_vip.flist
+// NanoSoC Testbench
+-f $(SOCLABS_NANOSOC_TECH_DIR)/flist/nanosoc_tb.flist
 
 // =============    Arm-IP Specific Filelists      =========================
 // - NanoSoC Chip IP

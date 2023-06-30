@@ -24,14 +24,8 @@
 // - Primitives IP
 -f $(SOCLABS_PROJECT_DIR)/flist/primitives/primitives.flist
 
-// - NanoSoc Test Interface IP
--f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_test_io_ip.flist
-
 // - Generic Pad Library
 -f $(SOCLABS_PROJECT_DIR)/flist/generic_lib/generic_lib_ip.flist
-
-// - NanoSoC Custom Expansion Region
-//$(SOCLABS_PROJECT_DIR)/system/src/nanosoc_exp.v
 
 // - FPGA sram
 -f $(SOCLABS_PROJECT_DIR)/flist/mem/fpga_mem.flist

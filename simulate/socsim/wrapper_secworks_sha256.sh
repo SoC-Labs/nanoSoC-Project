@@ -24,7 +24,7 @@ xrun \
     -sv \
     -timescale 1ps/1ps \
     +access+r \
-    -f $SOCLABS_PROJECT_DIR/flist/primatives.flist \
+    -f $SOCLABS_PRIMITIVES_TECH_DIR/flist/primatives.flist \
     -f $SOCLABS_PROJECT_DIR/flist/wrapper_ip.flist \
     -f $SOCLABS_PROJECT_DIR/flist/ahb_ip.flist \
     -f $SOCLABS_PROJECT_DIR/flist/apb_ip.flist \

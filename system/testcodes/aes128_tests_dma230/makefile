@@ -103,14 +103,8 @@ COMPILE_MICROLIB = 0
 # Small Multiply (Cortex-M0/M0+ has small multiplier option)
 COMPILE_SMALLMUL = 0
 
-#ARM_CC_OPTIONS   = -c -O3 -g -Otime -I $(DEVICE_DIR)/Include  -I $(CORE_DIR) \
-#		   -I $(SOFTWARE_DIR)/common/retarget $(USER_DEFINE)
-#ARM_ASM_OPTIONS  = -g
-#ARM_LINK_OPTIONS = "--keep=$(STARTUP_FILE).o(RESET)" "--first=$(STARTUP_FILE).o(RESET)" \
-#		   --rw_base 0x30000000 --ro_base 0x00000000 --map  --info sizes
-
 ARM_CC_OPTIONS   = -c -O3 -Ospace -I $(DEVICE_DIR)/Include  -I $(CORE_DIR) \
-		   -I $(SOFTWARE_DIR)/common/retarget $(USER_DEFINE)
+		   -I $(SOFTWARE_DIR)/common/retarget -I $(SOFTWARE_DIR)/drivers $(USER_DEFINE)
 ARM_ASM_OPTIONS  = 
 ARM_LINK_OPTIONS = "--keep=$(STARTUP_FILE).o(RESET)" "--first=$(STARTUP_FILE).o(RESET)" \
 		   --no_debug --rw_base 0x30000000 --ro_base 0x00000000 --map  --info sizes
@@ -161,7 +155,7 @@ all_ds5 : $(TESTNAME).hex $(TESTNAME).lst
 $(TESTNAME).o :  $(TESTNAME).c $(DEPS_LIST)
 	armcc $(ARM_CC_OPTIONS) $(CPU_TYPE) $< -o  $@
 
-dma_pl230_driver.o :  dma_pl230_driver.c $(DEPS_LIST)
+dma_pl230_driver.o :  $(SOFTWARE_DIR)/drivers/dma_pl230_driver.c $(DEPS_LIST)
 	armcc $(ARM_CC_OPTIONS) $(CPU_TYPE) $< -o $@
 
 $(SYSTEM_FILE).o : $(DEVICE_DIR)/Source/$(SYSTEM_FILE).c $(DEPS_LIST)
@@ -194,7 +188,8 @@ all_gcc:
 		$(SOFTWARE_DIR)/common/retarget/uart_stdout.c \
 		$(DEVICE_DIR)/Source/$(SYSTEM_FILE).c \
 		-I $(DEVICE_DIR)/Include -I $(CORE_DIR) \
-                -I $(SOFTWARE_DIR)/common/retarget  \
+		-I $(SOFTWARE_DIR)/common/retarget  \
+		-I $(SOFTWARE_DIR)/drivers \
 		-L $(LINKER_SCRIPT_PATH) \
 		-D__STACK_SIZE=0x200 \
 		-D__HEAP_SIZE=0x1000 \

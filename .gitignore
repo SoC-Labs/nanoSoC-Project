@@ -17,3 +17,7 @@ flist/tmp
 /system/testcodes/*/*.lst
 /system/testcodes/*/*.o
 /system/testcodes/*/*.bin
+
+# Remove Implementation Files
+imp/fpga/*
+html

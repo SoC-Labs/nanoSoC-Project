@@ -18,6 +18,9 @@
 +libext+.v+.vlib
 
 // =============    System Filelist      =========================
+// - Defines RTL
++incdir+$(SOCLABS_PROJECT_DIR)/system/src/defines
+
 -f $(SOCLABS_PROJECT_DIR)/flist/project/system.flist
 
 // NanoSoC Testbench

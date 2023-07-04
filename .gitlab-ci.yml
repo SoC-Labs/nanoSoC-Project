@@ -39,6 +39,7 @@ build-job-Z2:       # This job runs in the build stage, which runs first.
   stage: build
   script:
     # move to fpga_imp directory and run the fpga build script for pynq z2
+    - git submodule init
     - git pull --recurse-submodules
     - source set_env.sh
     - cd ./nanosoc_tech/fpga/
@@ -62,6 +63,7 @@ build-job-ZCU104:       # This job runs in the build stage, which runs first.
   stage: build
   script:
    # move to fpga_imp directory and run the fpga build script for pynq z2 
+    - git submodule init
     - git pull --recurse-submodules
     - source set_env.sh
     - cd ./nanosoc_tech/fpga

@@ -1,6 +1,6 @@
 # Accelerator System Top-Level
 
-This repo is the top-level repository which contains an example accelerator based on the secworks AES engine integrated in SoC Labs provided nanosoc chip design IP in forms of git subrepositories.
+This repo is the top-level project repository which is used as a base for other projects to be built from.
 
 Please Fork this repository in order to build your own custom project. This can be done through the git.soton.ac.uk/soclabs/accelerator-project website and create your own custom project folder which you can then customise to suit your needs.
 

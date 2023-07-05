@@ -11,4 +11,4 @@
 #!/bin/bash
 
 # Source set_env script from soctools_flow
-source soctools_flow/bin/project_setup.sh
+source soctools_flow/bin/project_setup.sh $@

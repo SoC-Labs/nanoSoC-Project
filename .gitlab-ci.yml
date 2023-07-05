@@ -30,10 +30,10 @@ simulate-nanosoc:
   stage: simulate
   script:
     - echo "Simulation phase started"
-    - git submodule foreach --recursive git submodule init
-    - git fetch --recurse-submodules
+    # - git submodule foreach --recursive git submodule init
+    # - git fetch --recurse-submodules
     - source set_env.sh
-    - sleep 5
+    - socsim regression_nanosoc
   tags:
     - VLAB-ZCU
 

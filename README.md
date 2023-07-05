@@ -1,6 +1,6 @@
 # AES-128 Example Accelerator System Project
 
-This repo is the top-level repository which contains an example accelerator based on the secworks AES engine integrated in SoC Labs provided nanosoc chip design IP in forms of git subrepositories.
+This repo is the top-level project repository which is used as a base for other projects to be built from.
 
 ## Cloning this repository
 
@@ -21,6 +21,14 @@ Every time you wish to run commands in this project, you will need to make sure 
 `source set_env.sh` 
 
 This sets the environment variables related to this project and creates visability to the scripts in the flow directory. 
+
+## Updating Subrepositories
+
+Once you have run a `source set_env.sh` in your current terminal, you are then able to update all your repositories to their latest version by running:
+
+`socpull`
+
+This runs a git pull on all repositories in your project.
 
 ## Running the simulation
 

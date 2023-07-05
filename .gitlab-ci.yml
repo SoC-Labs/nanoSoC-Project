@@ -37,7 +37,7 @@ compile-software:
     - make compile_all_code
   artifacts:
     paths:
-      - $SOCLABS_PROJECT_DIR/simulate/sim/*/*.hex
+      - ./simulate/sim/*/*.hex
   tags:
     - ds5
 

@@ -12,56 +12,24 @@
 // Abstract : Verilog Command File for Top-level Accelerator System
 //-----------------------------------------------------------------------------
 
-// DESIGN_TOP nanosoc_chip
-
-// ============= Verilog library extensions ===========
-+libext+.v+.vlib
-
 // =============    Accelerator Module search path    =============
-// ! Point this to your accelerator filelist
-// -f $(SOCLABS_PROJECT_DIR)/flist/project/accelerator.flist
-
-// =============    Wrapper Filelist      =========================
--f $(SOCLABS_PROJECT_DIR)/flist/project/wrapper.flist
+// ! Point this to your accelerator subsystem filelist
 
 // =============    System Component Filelist      ================
+// - Custom Accelerator Filelist
+-f $(SOCLABS_PROJECT_DIR)/flist/project/accelerator.flist
 
 // - Primitives IP
--f $(SOCLABS_PROJECT_DIR)/flist/primitives/primitives.flist
-
-// - CMSDK IP
--f $(SOCLABS_PROJECT_DIR)/flist/ahb/ahb_ip.flist
--f $(SOCLABS_PROJECT_DIR)/flist/apb/apb_ip.flist
-
-// - NanoSoC Chip IP
--f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_chip_ip.flist
-
-// - NanoSoC Bus Matrix
--f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_matrix_ip.flist
-
-// - NanoSoc Test Interface IP
--f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_test_io_ip.flist
+-f $(SOCLABS_PRIMITIVES_TECH_DIR)/flist/rtl_primitives_ip.flist
 
 // - Generic Pad Library
--f $(SOCLABS_PROJECT_DIR)/flist/generic_lib/generic_lib_ip.flist
+-f $(SOCLABS_GENERIC_LIB_TECH_DIR)/flist/generic_lib_ip.flist
 
-// - CMSDK VIP
--f $(SOCLABS_PROJECT_DIR)/flist/corstone-101/corstone-101_vip.flist
+// - FPGA sram
+-f $(SOCLABS_FPGA_LIB_TECH_DIR)/flist/fpga_lib_mem_ip.flist
 
-// - Corstone-101 System components
--f $(SOCLABS_PROJECT_DIR)/flist/corstone-101/corstone-101_ip.flist
+// - Accelerator Wrapper IP
+-f $(SOCLABS_WRAPPER_TECH_DIR)/flist/accelerator_wrapper_ip.flist
 
-// - DMA controller
--f $(SOCLABS_PROJECT_DIR)/flist/dma-230/pl230_ip.flist
-
-// - Cortex-M0 IP
--f $(SOCLABS_PROJECT_DIR)/flist/cortex-m0/cortex-m0_ip.flist
-
-// - NanoSoC Custom Expansion Region
-$(SOCLABS_PROJECT_DIR)/system/src/nanosoc_exp.v
-
-// - Top level
--f $(SOCLABS_PROJECT_DIR)/flist/nanosoc/nanosoc_tb.flist
-
-// =============    Bootrom Filelist      ================
+// - Bootrom Code RTL
 $(SOCLABS_PROJECT_DIR)/system/src/bootrom/verilog/bootrom.v

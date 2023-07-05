@@ -1,9 +1,24 @@
+# Simulation Related File Removal
 *.vcd
 *.vvp
 simulate/sim/*
+lint/*
 .socinit
 accelerator/html/*
 wrapper/html/*
-system/src/bootrom
+system/src/bootrom/*
+system/src/defines/*
 system/html/*
 flist/tmp
+
+# Compile Test Code Removal
+/system/testcodes/*/*.elf
+/system/testcodes/*/*.ELF
+/system/testcodes/*/*.hex
+/system/testcodes/*/*.lst
+/system/testcodes/*/*.o
+/system/testcodes/*/*.bin
+
+# Remove Implementation Files
+imp/fpga/*
+html

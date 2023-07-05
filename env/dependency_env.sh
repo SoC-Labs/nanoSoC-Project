@@ -15,7 +15,7 @@
 #-----------------------------------------------------------------------------
 
 # Accelerator Engine -- Add Your Accelerator Environment Variable HERE!
-export ACCELERATOR_DIR="$SOCLABS_PROJECT_DIR/secworks-aes"
+#export ACCELERATOR_DIR="$SOCLABS_PROJECT_DIR/youraccelerator"
 
 # Accelerator Wrapper
 export SOCLABS_WRAPPER_TECH_DIR="$SOCLABS_PROJECT_DIR/accelerator_wrapper_tech"

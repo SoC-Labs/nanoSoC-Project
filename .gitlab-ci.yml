@@ -41,14 +41,21 @@ compile-software:
   tags:
     - ds5
 
-simulate-nanosoc:
+simulate-hello:
   stage: simulate
   script:
     - echo "Simulation phase started"
-    - git submodule foreach --recursive git submodule init
-    - git fetch --recurse-submodules
     - source set_env.sh
-    - sleep 5
+    - socsim test_nanosoc TESTNAME=hello
+  tags:
+    - VLAB-ZCU
+    
+simulate-regression:
+  stage: simulate
+  script:
+    - echo "Simulation phase started"
+    - source set_env.sh
+    - socsim regression_nanosoc
   tags:
     - VLAB-ZCU
 

@@ -63,8 +63,8 @@ if [ ! -f $SOCLABS_PROJECT_DIR/.socinit ]; then
     echo "Running First Time Repository Initialisation"
     # Source environment variables for all submodules
     cd $SOCLABS_DESIGN_ROOT
-    echo "1"
-    git submodule update --remote --recursive
+    echo $SOCLABS_DESIGN_ROOT
+    git submodule update --recursive
     echo "2"
     python3 $SOCLABS_SOCTOOLS_FLOW_DIR/bin/subrepo_checkout.py -b proj-branch -t $SOCLABS_DESIGN_ROOT
     echo "3"

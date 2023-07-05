@@ -65,7 +65,7 @@ if [ ! -f $SOCLABS_PROJECT_DIR/.socinit ]; then
     cd $SOCLABS_DESIGN_ROOT
     echo $SOCLABS_DESIGN_ROOT
     git submodule update --recursive
-    python3 $SOCLABS_SOCTOOLS_FLOW_DIR/bin/subrepo_checkout.py -b proj-branch -t $SOCLABS_DESIGN_ROOT
+    python3 $SOCLABS_SOCTOOLS_FLOW_DIR/bin/subrepo_checkout.py -b projbranch -t $SOCLABS_DESIGN_ROOT
     git restore $SOCLABS_DESIGN_ROOT/.gitmodules
     touch $SOCLABS_PROJECT_DIR/.socinit
 fi

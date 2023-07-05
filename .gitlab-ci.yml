@@ -26,7 +26,7 @@ variables:
   GIT_SUBMODULE_FORCE_HTTPS: "true"
 
 
-simulate-nanosoc:
+simulate-hello:
   stage: simulate
   script:
     - echo "Simulation phase started"

@@ -6,8 +6,8 @@ lint/*
 .socinit
 accelerator/html/*
 wrapper/html/*
-system/src/bootrom
-system/src/defines
+system/src/bootrom/*
+system/src/defines/*
 system/html/*
 flist/tmp
 

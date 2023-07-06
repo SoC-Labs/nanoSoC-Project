@@ -237,7 +237,7 @@ deploy-job-ZCU104:      # This job runs in the deploy stage.
     # script will output "Overlay Loaded" if successful
     - screen -r zynq -X stuff "python run_full_verification.py \n"
     - while ! grep -q "ALL TESTS FINISHED" screenlog; do sleep 10; done
-    - screep -r zynq -X stuff "scp -i ~/.ssh/id_rsa verification_log dwn1c21@soclabs.soton.ac.uk:~/SoC-Labs/accelerator-project/ \n"
+    - screen -r zynq -X stuff "scp -i ~/.ssh/id_rsa verification_log dwn1c21@soclabs.soton.ac.uk:~/builds/wzndG1mA/0/soclabs/aes-128-project/ \n"
     # deactivate the pynq virtual environment and exit root access
     - screen -r zynq -X stuff "deactivate \n"
     - screen -r zynq -X stuff "exit \n"

@@ -19,6 +19,7 @@
 stages:          # List of stages for jobs, and their order of execution
   - compile
   - simulate
+  - simulate_qs
   - build
   - deploy
 
@@ -50,12 +51,21 @@ simulate-hello:
   tags:
     - VLAB-ZCU
     
-simulate-regression:
-  stage: simulate
+simulate_quickstart-hello:
+  stage: simulate_qs
   script:
     - echo "Simulation phase started"
     - source set_env.sh
-    - socsim regression_nanosoc
+    - socsim test_nanosoc TESTNAME=hello QUICKSTART=yes
+  tags:
+    - VLAB-ZCU
+    
+simulate_quickstart-regression:
+  stage: simulate_qs
+  script:
+    - echo "Simulation phase started"
+    - source set_env.sh
+    - socsim regression_nanosoc QUICKSTART=yes
   tags:
     - VLAB-ZCU
 

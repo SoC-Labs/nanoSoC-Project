@@ -39,7 +39,7 @@ compile-software:
     - make compile_all_code
   artifacts:
     paths:
-      - ./nanosoc_tech/testcode/*/*.hex
+      - ./nanosoc_tech/testcodes/*/*.hex
   tags:
     - ds5
 
@@ -248,6 +248,7 @@ deploy-job-ZCU104:      # This job runs in the deploy stage.
     # deactivate the pynq virtual environment and exit root access
     - screen -r zynq -X stuff "deactivate \n"
     - screen -r zynq -X stuff "exit \n"
+    - sleep 20
     # Display test results
     - cat verification_log
   after_script:

@@ -51,6 +51,15 @@ simulate-hello:
   tags:
     - VLAB-ZCU
     
+simulate_regression:
+  stage: simulate
+  script:
+    - echo "Simulation phase started"
+    - source set_env.sh
+    - socsim regression_nanosoc
+  tags:
+    - VLAB-ZCU
+    
 simulate_quickstart-hello:
   stage: simulate_qs
   script:

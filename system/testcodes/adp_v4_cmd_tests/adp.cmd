@@ -61,8 +61,8 @@ R 00000006
 
 S STDIN push 0x41
 S STDIN blocked 0x42
-S 0x04
+S 0x43
 X
 A
-B 
-
+X
+X

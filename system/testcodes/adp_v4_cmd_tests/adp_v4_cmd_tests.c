@@ -9,9 +9,9 @@ int main(void) {
  unsigned char ch;
     UartStdOutInit();
     printf("ADP dummy test\n");
-    while ((ch=UartGetc()) !=  0x04)
+    while ((ch=UartGetc()) !=  'X')
         printf("'%c'\n", ch);
-    printf("<eot>\n");
+    printf("** ADP TEST PASSED **\n");
     UartEndSimulation();
     return 0;
 

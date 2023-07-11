@@ -48,7 +48,7 @@ simulate-hello:
   script:
     - echo "Simulation phase started"
     - source set_env.sh
-    - socsim test_nanosoc TESTNAME=hello
+    - socsim test_aes128 TESTNAME=hello
   tags:
     - VLAB-ZCU
     

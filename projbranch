@@ -11,6 +11,7 @@
 # Each Repo needs to have its branch set manually in here - they will defaultly be checked out to main
 # Project Repository Subrepository Branch Index
 # Add your Accelerator Repository here
+secworks-aes: master
 
 nanosoc_tech: main
 accelerator_wrapper_tech: main

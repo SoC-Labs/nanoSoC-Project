@@ -25,8 +25,10 @@
 
 // =============    Arm-IP Specific Filelists      =========================
 // - NanoSoC Chip IP
--f $(SOCLABS_NANOSOC_TECH_DIR)/flist/nanosoc.flist
+-f $(SOCLABS_NANOSOC_TECH_DIR)/flist/nanosoc_ASIC.flist
 
 // - CMSDK IP
 -f $(SOCLABS_PROJECT_DIR)/flist/ahb/ahb_ip.flist
 -f $(SOCLABS_PROJECT_DIR)/flist/apb/apb_ip.flist
+
+$(SOCLABS_PROJECT_DIR)/system/src/defines/gen_defines.v

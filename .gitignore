@@ -23,4 +23,5 @@ memories/*
 # Remove Implementation Files
 imp/fpga/*
 imp/ASIC/*
+memories/*
 html

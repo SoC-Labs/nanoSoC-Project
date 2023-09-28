@@ -4,6 +4,7 @@
 simulate/sim/*
 lint/*
 .socinit
+.dma350_configured
 accelerator/html/*
 wrapper/html/*
 system/src/bootrom/*

@@ -22,11 +22,8 @@
 // - Primitives IP
 -f $(SOCLABS_PRIMITIVES_TECH_DIR)/flist/rtl_primitives_ip.flist
 
-// - Generic Pad Library
--f $(SOCLABS_GENERIC_LIB_TECH_DIR)/flist/generic_lib_ip.flist
-
-// - FPGA sram
--f $(SOCLABS_ASIC_LIB_TECH_DIR)/flist/asic_lib_mem_ip.flist
+// - ASIC memories and pads
+-f $(SOCLABS_ASIC_LIB_TECH_DIR)/flist/asic_lib_ip.flist
 
 // - Accelerator Wrapper IP
 -f $(SOCLABS_WRAPPER_TECH_DIR)/flist/accelerator_wrapper_ip.flist

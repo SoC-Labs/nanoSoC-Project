@@ -16,7 +16,6 @@ memories/*
 # Compile Test Code Removal
 /system/testcodes/*/*.elf
 /system/testcodes/*/*.ELF
-/system/testcodes/*/*.hex
 /system/testcodes/*/*.lst
 /system/testcodes/*/*.o
 /system/testcodes/*/*.bin

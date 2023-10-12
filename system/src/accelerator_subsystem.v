@@ -70,32 +70,9 @@ module accelerator_subsystem #(
   output wire   [IRQ_NUM-1:0]      EXP_IRQ
 );
   
-  //--------------------------------------
-  // AES Accelerator Wrapper
-  //--------------------------------------
-  soclabs_ahb_aes128_ctrl u_exp_aes128 (
-    .ahb_hclk        (HCLK),
-    .ahb_hresetn     (HRESETn),
-    .ahb_hsel        (HSEL),
-    .ahb_haddr16     (HADDR[ACC_ADDR_W-1:0]),
-    .ahb_htrans      (HTRANS),
-    .ahb_hwrite      (HWRITE),
-    .ahb_hsize       (HSIZE),
-    .ahb_hprot       (HPROT),
-    .ahb_hwdata      (HWDATA),
-    .ahb_hready      (HREADY),
-    .ahb_hrdata      (HRDATA),
-    .ahb_hreadyout   (HREADYOUT),
-    .ahb_hresp       (HRESP),
-    .drq_ipdma128    (EXP_DRQ[0]),
-    .dlast_ipdma128  (EXP_DLAST[0]),
-    .drq_opdma128    (EXP_DRQ[1]),
-    .dlast_opdma128  (EXP_DLAST[1]),
-    .irq_key128      (EXP_IRQ[0]),
-    .irq_ip128       (EXP_IRQ[1]),
-    .irq_op128       (EXP_IRQ[2]),
-    .irq_error       (EXP_IRQ[3]),
-    .irq_merged      ( )
-  );
+  //-------------------------------------------
+  // Instantiate your accelerator/wrapper here
+  //-------------------------------------------
+  
 
 endmodule

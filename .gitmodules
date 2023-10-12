@@ -22,9 +22,6 @@
 	path = rtl_primitives_tech
 	url = https://git.soton.ac.uk/soclabs/rtl_primitives_tech.git
 	branch = main
-[submodule "secworks-aes"]
-	path = secworks-aes
-	url = https://github.com/secworks/aes.git
 [submodule "asic_lib_tech"]
 	path = asic_lib_tech
 	url = https://git.soton.ac.uk/soclabs/asic_library_tech

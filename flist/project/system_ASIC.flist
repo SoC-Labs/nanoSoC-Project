@@ -28,6 +28,3 @@
 // - Accelerator Wrapper IP
 -f $(SOCLABS_WRAPPER_TECH_DIR)/flist/accelerator_wrapper_ip.flist
 
-// the chosen DMA controller
--f $(SOCLABS_SLDMA350_TECH_DIR)/flist/sldma350_ahb.flist
-//-f $(SOCLABS_SLDMA230_TECH_DIR)/flist/sldma230_ip.flist

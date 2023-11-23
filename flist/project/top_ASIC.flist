@@ -32,3 +32,7 @@
 -f $(SOCLABS_PROJECT_DIR)/flist/apb/apb_ip.flist
 
 $(SOCLABS_PROJECT_DIR)/system/src/defines/gen_defines.v
+
+// the chosen DMA controller
+-f $(SOCLABS_SLDMA350_TECH_DIR)/flist/sldma350_ahb.flist
+//-f $(SOCLABS_SLDMA230_TECH_DIR)/flist/sldma230_ip.flist

@@ -91,6 +91,10 @@ module accelerator_subsystem #(
   // Instantiate your accelerator/wrapper here
   //-------------------------------------------
 
+// Default IRQ and DMA REQ
+assign EXP_IRQ = 2'b00;
+assign EXP_DRQ = 2'b00;
+
 // Default DMA350 stream loopback
 `ifdef DMAC_DMA350
 `ifdef DMA350_STREAM_2

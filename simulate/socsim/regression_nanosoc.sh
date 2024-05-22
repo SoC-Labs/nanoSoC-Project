@@ -27,6 +27,6 @@ echo ${2}
 make -C $SOCLABS_NANOSOC_TECH_DIR regression_mti \
     SIM_DIR=$SIM_DIR \
     ACCELERATOR=no \
-    FAST_LOAD=no \
+    FAST_SIM=no \
     ${@:2}
 

@@ -5,7 +5,7 @@
 [submodule "nanosoc_tech"]
 	path = nanosoc_tech
 	url = https://git.soton.ac.uk/soclabs/nanosoc_tech.git
-	branch = feat_nanosoc_regions
+	branch = feat_dmax4
 [submodule "soctools_flow"]
 	path = soctools_flow
 	url = https://git.soton.ac.uk/soclabs/soctools_flow.git

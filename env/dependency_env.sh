@@ -54,3 +54,5 @@ export SOCLABS_SOCTOOLS_FLOW_DIR="$SOCLABS_PROJECT_DIR/soctools_flow"
 
 # CHIPKIT - Register Generation
 export SOCLABS_CHIPKIT_FLOW_DIR="$SOCLABS_SOCTOOLS_FLOW_DIR/tools/chipkit_flow"
+
+export SOCLABS_AHB_QSPI_DIR="$SOCLABS_PROJECT_DIR/nanosoc_tech/nanosoc/ahb_qspi"

@@ -19,3 +19,7 @@ if [ ! -f .dma350_configured ]; then
     make -C nanosoc_tech/nanosoc/sldma350_tech/ config_dma_ahb
     touch .dma350_configured
 fi
+
+if [ ! -f ./nanosoc_tech/nanosoc/ahb_qspi/verif/VIP/SST26VF064B.v ]; then
+    make -C ./nanosoc_tech/nanosoc/ahb_qspi/ get_flash_model
+fi

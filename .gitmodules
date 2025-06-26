@@ -26,3 +26,6 @@
 	path = asic_lib_tech
 	url = https://git.soton.ac.uk/soclabs/asic_library_tech.git
 	branch = main
+[submodule "asic_flow"]
+	path = asic_flow
+	url = https://git.soton.ac.uk/soclabs/asic_flow.git

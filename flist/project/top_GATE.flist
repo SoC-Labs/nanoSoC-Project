@@ -1,0 +1,34 @@
+//-----------------------------------------------------------------------------
+// Project Top-level Filelist System Filelist for Gate level simulations
+// A joint work commissioned on behalf of SoC Labs, under Arm Academic Access license.
+//
+// Contributors
+//
+// David Mapstone (d.a.mapstone@soton.ac.uk)
+//
+// Copyright � 2021-3, SoC Labs (www.soclabs.org)
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+// Abstract : Verilog Command File for Top-level Accelerator System
+//-----------------------------------------------------------------------------
+
+// DESIGN_TOP nanosoc_chip
+
+// ============= Verilog library extensions ===========
++libext+.v+.vlib
+
++incdir+$(SOCLABS_PROJECT_DIR)/system/src/defines
+
+// NanoSoC Testbench
+-f $(SOCLABS_NANOSOC_TECH_DIR)/flist/nanosoc_tb_GATE.flist
+
+$(SOCLABS_PROJECT_DIR)/imp/ASIC/nanosoc/outputs/nanosoc_chip_pads_gate.v
+
+$(SOCLABS_PROJECT_DIR)/memories/bootrom/rom_via.v
+$(SOCLABS_PROJECT_DIR)/memories/sram_16k/sram_16k.v
+$(SOCLABS_PROJECT_DIR)/memories/sram_32k/sram_32k.v
+
+/home/dwn1c21/SoC-Labs/phys_ip/arm/tsmc/cln28ht/sc7mcpp140z_base_svt_c30/r0p0/verilog/sc7mcpp140z_cln28ht_base_svt_c30.v
+/home/dwn1c21/SoC-Labs/phys_ip/arm/tsmc/cln28ht/sc7mcpp140z_pmk_svt_c30/r0p0/verilog/sc7mcpp140z_cln28ht_pmk_svt_c30.v
+/home/dwn1c21/SoC-Labs/phys_ip/arm/tsmc/cln28ht/sc7mcpp140z_hpk_svt_c30/r0p0/verilog/sc7mcpp140z_cln28ht_hpk_svt_c30.v
+/home/dwn1c21/SoC-Labs/phys_ip/TSMC/28/CMOS/HPC+/IO1.8V/iolib/STAGGERED/tphn28hpcpgv18_170d_FE/TSMCHOME/digital/Front_End/verilog/tphn28hpcpgv18_110a/tphn28hpcpgv18.v

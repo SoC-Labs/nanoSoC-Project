@@ -19,3 +19,4 @@ generic_lib_tech: main
 rtl_primitives_tech: main
 soctools_flow: main
 asic_lib_tech: main
+asic_flow: main

@@ -1,3 +1,6 @@
+# Configuration file
+autoconfig
+
 # Simulation Related File Removal
 *.vcd
 *.vvp

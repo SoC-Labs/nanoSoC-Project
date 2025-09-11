@@ -23,11 +23,11 @@ fi
 echo Checking system configuration
 
 if [ $(type -P armasm) ]; then
-    echo TOOL_CHAIN = ds5 >> autoconfig
+    echo TOOL_CHAIN = ds5 > autoconfig
 elif [ $(type -P armclang) ]; then
-    echo TOOL_CHAIN = ds6 >> autoconfig
+    echo TOOL_CHAIN = ds6 > autoconfig
 elif [ $(type -P arm-none-eabi-gcc) ]; then
-    echo TOOL_CHAIN = gcc >> autoconfig
+    echo TOOL_CHAIN = gcc > autoconfig
 else
     echo ERROR NO SOFTWARE COMPILER
 fi

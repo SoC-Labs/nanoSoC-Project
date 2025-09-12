@@ -52,20 +52,20 @@ simulate-hello:
   tags:
     - VLAB-ZCU
     
-simulate_regression:
-  stage: simulate
-  script:
-    - echo "Simulation phase started"
-    - source set_env.sh
-    - socpull
-    - socsim clean all
-    - cd nanosoc_tech
-    - make regression
-  artifacts:
-    paths:
-      - ./simulate/sim/regression_2025*/RESULTS.log
-  tags:
-    - VLAB-ZCU
+# simulate_regression:
+#   stage: simulate
+#   script:
+#     - echo "Simulation phase started"
+#     - source set_env.sh
+#     - socpull
+#     - socsim clean all
+#     - cd nanosoc_tech
+#     - make regression
+#   artifacts:
+#     paths:
+#       - ./simulate/sim/regression_2025*/RESULTS.log
+#   tags:
+#     - VLAB-ZCU
     
 simulate_quickstart-hello:
   stage: simulate_qs

@@ -60,6 +60,7 @@ simulate_regression:
     - socpull
     - socsim clean all
     - socsim regression_nanosoc
+    - cat simulate/sim/regression_2025_*/RESULTS.log 
   tags:
     - VLAB-ZCU
     

@@ -59,8 +59,8 @@ simulate_regression:
     - source set_env.sh
     - socpull
     - socsim clean all
-    - socsim regression_nanosoc
-    - cat simulate/sim/regression_2025_*/RESULTS.log 
+    - cd nanosoc_tech
+    - make regression
   tags:
     - VLAB-ZCU
     

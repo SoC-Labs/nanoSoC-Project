@@ -61,6 +61,9 @@ simulate_regression:
     - socsim clean all
     - cd nanosoc_tech
     - make regression
+  artifacts:
+    paths:
+      - ./simulate/sim/regression_2025*/RESULTS.log
   tags:
     - VLAB-ZCU
     

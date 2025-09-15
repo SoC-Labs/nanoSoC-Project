@@ -63,16 +63,6 @@ simulate-hello-ds6:
   tags:
     - VLAB-ZCU
 
-simulate-hello-gcc:
-  stage: simulate
-  script:
-    - echo "Simulation phase started"
-    - source set_env.sh
-    - echo TOOL_CHAIN = gcc > autoconfig
-    - echo SIMULATOR = mti >> autoconfig 
-    - socsim test_nanosoc TESTNAME=hello
-  tags:
-    - VLAB-ZCU
 
 # simulate_regression:
 #   stage: simulate

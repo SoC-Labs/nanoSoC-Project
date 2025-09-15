@@ -43,7 +43,7 @@ compile-software:
   tags:
     - ds5
 
-simulate-hello:
+simulate-hello-ds5:
   stage: simulate
   script:
     - echo "Simulation phase started"
@@ -52,6 +52,28 @@ simulate-hello:
   tags:
     - VLAB-ZCU
     
+simulate-hello-ds6:
+  stage: simulate
+  script:
+    - echo "Simulation phase started"
+    - source set_env.sh
+    - echo TOOL_CHAIN = ds6 > autoconfig
+    - echo SIMULATOR = mti >> autoconfig 
+    - socsim test_nanosoc TESTNAME=hello
+  tags:
+    - VLAB-ZCU
+
+simulate-hello-gcc:
+  stage: simulate
+  script:
+    - echo "Simulation phase started"
+    - source set_env.sh
+    - echo TOOL_CHAIN = gcc > autoconfig
+    - echo SIMULATOR = mti >> autoconfig 
+    - socsim test_nanosoc TESTNAME=hello
+  tags:
+    - VLAB-ZCU
+
 # simulate_regression:
 #   stage: simulate
 #   script:
@@ -88,6 +110,19 @@ simulate_quickstart-regression:
   tags:
     - VLAB-ZCU
 
+build-asic-65nm:
+  stage: build
+  script:
+    - git submodule foreach --recursive git submodule init
+    - git fetch --recurse-submodules
+    - source set_env.sh
+    - socpull
+    - cd $SOCLABS_NANOSOC_TECH_DIR
+    - make gen_memories
+    - make flist_genus_nanosoc ASIC=yes NODE=65
+    - make cadence_synthesis ASIC=yes NODE=65
+  tags:
+    - VLAB-ZCU
 
 build-job-Z2:       # This job runs in the build stage, which runs first.
   stage: build

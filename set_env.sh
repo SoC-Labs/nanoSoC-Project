@@ -6,9 +6,16 @@
 #
 # David Mapstone (d.a.mapstone@soton.ac.uk)
 #
-# Copyright  2023, SoC Labs (www.soclabs.org)
+# Copyright  2023-5, SoC Labs (www.soclabs.org)
 #-----------------------------------------------------------------------------
 #!/bin/bash
+
+# Save current directory and change to script directory
+pushd .
+
+# The script directory is the top-level of the prohject
+SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+cd $SCRIPT_DIR
 
 # Source set_env script from soctools_flow
 source soctools_flow/bin/project_setup.sh $@
@@ -49,3 +56,6 @@ cd ./nanosoc_tech; make flist_vfiles_nanosoc
 cd ..
 
 python $SOCLABS_SOCTOOLS_FLOW_DIR/bin/filelist_checker.py -i ./simulate/sim/hello/tbench.vc
+
+# Return to the directory the script was sourced from
+popd

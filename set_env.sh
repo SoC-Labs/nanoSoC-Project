@@ -41,10 +41,9 @@ echo -e "\n\033[1;34m-----------------------------------------------"
 echo "Locating set_env script directory"
 echo -e "-----------------------------------------------\033[0m"
 
-# The script directory is the top-level of the prohject
+# The script directory is the top-level of the project
 SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 cd $SCRIPT_DIR
-
 echo "Running set_env: $SCRIPT_DIR/set_env.sh"
 
 # Check to see if the unset flag has been provided
@@ -65,6 +64,8 @@ if [[ "$1" == "--unset" ]]; then
     echo " - autoconfig"
     echo " - .socinit"
     echo -e "\033[0m"
+                  
+    # TODO: Find the subrepository init scripts and run their unset commands too
     return
 fi
 
@@ -74,26 +75,31 @@ echo "Sourcing SoC Labs Project Setup Script"
 echo -e "-----------------------------------------------\033[0m"
 source soctools_flow/bin/project_setup.sh $@
 
-# Configure DMA-350 if not already configured
-# TODO: This should be moved to the nanosoc_tech repository where this is handled instead
-if [ ! -f .dma350_configured ]; then
-    echo -e "\n\033[1;34m-----------------------------------------------"
-    echo "Configuring DMA-350 within NanoSoC Technology Library"
-    echo -e "-----------------------------------------------\033[0m"
-    if [ ! -f $ARM_IP_LIBRARY_PATH/DMA-350/CG096-r0p0-00rel0/CG096-BU-50000-r0p0-00rel0/dma350/logical/models/modules/generic/address_map_m1_nanosoc.sv ]; then
-        cp nanosoc_tech/nanosoc/sldma350_tech/config/address_map_m1_nanosoc.sv $ARM_IP_LIBRARY_PATH/DMA-350/CG096-r0p0-00rel0/CG096-BU-50000-r0p0-00rel0/dma350/logical/models/modules/generic/address_map_m1_nanosoc.sv
-    fi
-    make -C nanosoc_tech/nanosoc/sldma350_tech/ config_dma_ahb
-    touch .dma350_configured
-fi
-
-
 # Source and run autoconfig setup
 echo -e "\n\033[1;34m-----------------------------------------------"
 echo "Setting up System Configuration"
 echo -e "-----------------------------------------------\033[0m"
 source soctools_flow/bin/autoconfig_setup.sh
 setup_all
+
+# Run the init_repos script to initialize subrepositories
+echo -e "\n\033[1;34m-----------------------------------------------"
+echo "Initializing Subrepositories"
+echo -e "-----------------------------------------------\033[0m"
+source soctools_flow/bin/init_repos.sh
+                                                             
+# # Configure DMA-350 if not already configured
+# # TODO: This should be moved to the nanosoc_tech repository repo_Setup script
+# if [ ! -f .dma350_configured ]; then
+#     echo -e "\n\033[1;34m-----------------------------------------------"
+#     echo "Configuring DMA-350 within NanoSoC Technology Library"
+#     echo -e "-----------------------------------------------\033[0m"
+#     if [ ! -f $ARM_IP_LIBRARY_PATH/DMA-350/CG096-r0p0-00rel0/CG096-BU-50000-r0p0-00rel0/dma350/logical/models/modules/generic/address_map_m1_nanosoc.sv ]; then
+#         cp nanosoc_tech/nanosoc/sldma350_tech/config/address_map_m1_nanosoc.sv $ARM_IP_LIBRARY_PATH/DMA-350/CG096-r0p0-00rel0/CG096-BU-50000-r0p0-00rel0/dma350/logical/models/modules/generic/address_map_m1_nanosoc.sv
+#     fi
+#     make -C nanosoc_tech/nanosoc/sldma350_tech/ config_dma_ahb
+#     touch .dma350_configured
+# fi
 
 # Generate file lists for simulation
 # TODO: This should be moved outside of the top-level of the project
@@ -104,6 +110,7 @@ make -C nanosoc_tech flist_vfiles_nanosoc
 cd ..
 
 # Run the filelist checker to ensure all files exist
+# TODO: This should be moved to the repo setup script maybe??
 echo -e "\n\033[1;34m-----------------------------------------------"
 echo "Check filelists to ensure all files exist"
 echo -e "-----------------------------------------------\033[0m"

@@ -114,7 +114,7 @@ cd ..
 echo -e "\n\033[1;34m-----------------------------------------------"
 echo "Check filelists to ensure all files exist"
 echo -e "-----------------------------------------------\033[0m"
-python $SOCLABS_SOCTOOLS_FLOW_DIR/bin/filelist_checker.py -i ./simulate/sim/hello/tbench.vc
+python $SOCLABS_SOCTOOLS_FLOW_DIR/bin/filelist_checker.py -i $SOCLABS_PROJECT_DIR/simulate/sim/hello/tbench.vc
 
 # Return to the directory the script was sourced from
-popd
+popd > /dev/null

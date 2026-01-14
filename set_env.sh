@@ -87,19 +87,6 @@ echo -e "\n\033[1;34m-----------------------------------------------"
 echo "Initializing Subrepositories"
 echo -e "-----------------------------------------------\033[0m"
 source soctools_flow/bin/init_repos.sh $@
-                                                             
-# # Configure DMA-350 if not already configured
-# # TODO: This should be moved to the nanosoc_tech repository repo_Setup script
-# if [ ! -f .dma350_configured ]; then
-#     echo -e "\n\033[1;34m-----------------------------------------------"
-#     echo "Configuring DMA-350 within NanoSoC Technology Library"
-#     echo -e "-----------------------------------------------\033[0m"
-#     if [ ! -f $ARM_IP_LIBRARY_PATH/DMA-350/CG096-r0p0-00rel0/CG096-BU-50000-r0p0-00rel0/dma350/logical/models/modules/generic/address_map_m1_nanosoc.sv ]; then
-#         cp nanosoc_tech/nanosoc/sldma350_tech/config/address_map_m1_nanosoc.sv $ARM_IP_LIBRARY_PATH/DMA-350/CG096-r0p0-00rel0/CG096-BU-50000-r0p0-00rel0/dma350/logical/models/modules/generic/address_map_m1_nanosoc.sv
-#     fi
-#     make -C nanosoc_tech/nanosoc/sldma350_tech/ config_dma_ahb
-#     touch .dma350_configured
-# fi
 
 # Generate file lists for simulation
 # TODO: This should be moved outside of the top-level of the project

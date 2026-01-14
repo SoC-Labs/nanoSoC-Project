@@ -86,7 +86,7 @@ setup_all
 echo -e "\n\033[1;34m-----------------------------------------------"
 echo "Initializing Subrepositories"
 echo -e "-----------------------------------------------\033[0m"
-source soctools_flow/bin/init_repos.sh
+source soctools_flow/bin/init_repos.sh $@
                                                              
 # # Configure DMA-350 if not already configured
 # # TODO: This should be moved to the nanosoc_tech repository repo_Setup script

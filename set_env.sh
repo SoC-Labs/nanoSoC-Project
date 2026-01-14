@@ -47,61 +47,55 @@ cd $SCRIPT_DIR
 echo "Running set_env: $SCRIPT_DIR/set_env.sh"
 
 # Check to see if the unset flag has been provided
-if [[ "$1" == "--unset" ]]; then
+if [[ "$1" != "--unset" ]]; then
+    # Source the project setup script
+    echo -e "\n\033[1;34m-----------------------------------------------"
+    echo "Sourcing SoC Labs Project Setup Script"
+    echo -e "-----------------------------------------------\033[0m"
+    source soctools_flow/bin/project_setup.sh $@
+
+    # Source and run autoconfig setup
+    echo -e "\n\033[1;34m-----------------------------------------------"
+    echo "Setting up System Configuration"
+    echo -e "-----------------------------------------------\033[0m"
+    source soctools_flow/bin/autoconfig_setup.sh
+    setup_all
+fi
+
+# Run the init_repos script to initialize subrepositories
+source soctools_flow/bin/init_repos.sh $@
+
+# Generate file lists for simulation
+# TODO: This should be moved outside of the top-level of the project
+if [[ "$1" != "--unset" ]]; then
+    echo -e "\n\033[1;34m-----------------------------------------------"
+    echo "Generating File Lists for Simulation"
+    echo -e "-----------------------------------------------\033[0m"
+    make -C nanosoc_tech flist_vfiles_nanosoc
+    cd ..
+
+    # Run the filelist checker to ensure all files exist
+    # TODO: This should be moved to the repo setup script maybe??
+    echo -e "\n\033[1;34m-----------------------------------------------"
+    echo "Check filelists to ensure all files exist"
+    echo -e "-----------------------------------------------\033[0m"
+    python $SOCLABS_SOCTOOLS_FLOW_DIR/bin/filelist_checker.py -i $SOCLABS_PROJECT_DIR/simulate/sim/hello/tbench.vc
+else
     # Change the terminal output colour for visibility to Red
     echo -e "\n\033[1;31m-----------------------------------------------"
     echo "Unset flag (--unset) provided. Removing environment configuration files."
     echo -e "-----------------------------------------------\033[0m"
     
     # Remove Configuration files
-    rm -f .dma350_configured    
     rm -f autoconfig
     rm -f .socinit
     
     echo "Environment unset completed."
     echo "The following files have been removed if they existed:"
-    echo " - .dma350_configured"
     echo " - autoconfig"
     echo " - .socinit"
     echo -e "\033[0m"
-                  
-    # TODO: Find the subrepository init scripts and run their unset commands too
-    return
 fi
-
-# Source the project setup script
-echo -e "\n\033[1;34m-----------------------------------------------"
-echo "Sourcing SoC Labs Project Setup Script"
-echo -e "-----------------------------------------------\033[0m"
-source soctools_flow/bin/project_setup.sh $@
-
-# Source and run autoconfig setup
-echo -e "\n\033[1;34m-----------------------------------------------"
-echo "Setting up System Configuration"
-echo -e "-----------------------------------------------\033[0m"
-source soctools_flow/bin/autoconfig_setup.sh
-setup_all
-
-# Run the init_repos script to initialize subrepositories
-echo -e "\n\033[1;34m-----------------------------------------------"
-echo "Initializing Subrepositories"
-echo -e "-----------------------------------------------\033[0m"
-source soctools_flow/bin/init_repos.sh $@
-
-# Generate file lists for simulation
-# TODO: This should be moved outside of the top-level of the project
-echo -e "\n\033[1;34m-----------------------------------------------"
-echo "Generating File Lists for Simulation"
-echo -e "-----------------------------------------------\033[0m"
-make -C nanosoc_tech flist_vfiles_nanosoc
-cd ..
-
-# Run the filelist checker to ensure all files exist
-# TODO: This should be moved to the repo setup script maybe??
-echo -e "\n\033[1;34m-----------------------------------------------"
-echo "Check filelists to ensure all files exist"
-echo -e "-----------------------------------------------\033[0m"
-python $SOCLABS_SOCTOOLS_FLOW_DIR/bin/filelist_checker.py -i $SOCLABS_PROJECT_DIR/simulate/sim/hello/tbench.vc
 
 # Return to the directory the script was sourced from
 popd > /dev/null

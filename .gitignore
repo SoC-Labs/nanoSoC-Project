@@ -1,6 +1,9 @@
 # Configuration file
 autoconfig
 
+# Location where software files are built
+build
+
 # Simulation Related File Removal
 *.vcd
 *.vvp

@@ -32,6 +32,7 @@ ACCELERATOR ?= no
 
 # Location where simulation files will be ran
 TOP_LEVEL_SIM_DIR ?= $(SOCLABS_PROJECT_DIR)/simulate/sim
+BUILD_DIR         ?= $(SOCLABS_PROJECT_DIR)/build
 
 # Allow simulations to be ran with or without accelerators
 ifeq ($(ACCELERATOR),yes)
@@ -85,3 +86,4 @@ regression_nanosoc:
 sim_clean:
 	@echo "NanoSoC Simulation Clean Target Reached"
 	rm -rf $(SIMULATION_DIR)
+	rm -rf $(BUILD_DIR)

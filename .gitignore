@@ -28,3 +28,8 @@ imp/fpga/*
 imp/ASIC/*
 memories/*
 html
+
+# Documentation temp files
+docs/build/latex/*
+!docs/build/latex/*.pdf
+docs/build/doctrees

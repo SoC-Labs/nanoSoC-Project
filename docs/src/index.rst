@@ -11,11 +11,9 @@ Welcome to nanoSoC Project's documentation!
    :caption: Contents
    
    getting_started
+   adding_your_ip
+   writing_software
+   simulation
+   fpga_build
+   asic_implementation
 
-
-Indices and tables
-==================
-
-* :ref:`genindex`
-* :ref:`modindex`
-* :ref:`search`

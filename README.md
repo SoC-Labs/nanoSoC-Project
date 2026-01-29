@@ -2,6 +2,8 @@
 
 This repo is the top-level repository which contains all the relavant IP for integrating your custom hardware accelerator with the SoC Labs provided nanosoc chip design IP in forms of git subrepositories.
 
+See full how to documentation here: https://nanosoc-project.readthedocs.io/en/latest/
+
 ### Fork this repository
 
 In order to use this repository for your own project, we recommend that you fork a version of this repository first. In your forked version of the project you can add you accelerator as a subrepo if you are already using repositories, or alternatively add the source for you accelerator directly to your forked repository.

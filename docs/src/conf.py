@@ -7,7 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = 'nanoSoC Project'
-copyright = '202, soclabs'
+copyright = '2026, soclabs'
 author = 'soclabs'
 release = '1'
 

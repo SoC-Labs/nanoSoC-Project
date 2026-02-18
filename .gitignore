@@ -33,3 +33,5 @@ html
 docs/build/latex/*
 !docs/build/latex/*.pdf
 docs/build/doctrees
+!docs/build/html
+!docs/build/singlehtml

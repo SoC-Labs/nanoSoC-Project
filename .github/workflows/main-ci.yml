@@ -12,6 +12,9 @@ jobs:
   compile:
     runs-on: self-hosted
     steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: 'recursive'
     - run: echo Compile Software
     - run: git submodule foreach --recursive git submodule init
     - run: git fetch --recurse-submodules

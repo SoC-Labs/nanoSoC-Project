@@ -1,0 +1,21 @@
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: self-hosted
+    steps:
+    - run: echo Compile Software
+    - run: git submodule foreach --recursive git submodule init
+    - run: git fetch --recurse-submodules
+    - run: source set_env.sh
+    - run: socpull
+    - run: cd $SOCLABS_NANOSOC_TECH_DIR
+    - run: make compile_all_code

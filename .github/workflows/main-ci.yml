@@ -15,10 +15,11 @@ jobs:
     - uses: actions/checkout@v4
       with:
         submodules: 'recursive'
-    - run: echo Compile Software
-    - run: git submodule foreach --recursive git submodule init
-    - run: git fetch --recurse-submodules
-    - run: source set_env.sh
-    - run: socpull
-    - run: cd $SOCLABS_NANOSOC_TECH_DIR
-    - run: make compile_all_code
+    - run: |
+        echo Compile Software
+        git submodule foreach --recursive git submodule init
+        git fetch --recurse-submodules
+        source set_env.sh
+        socpull
+        cd $SOCLABS_NANOSOC_TECH_DIR
+        make compile_all_code
